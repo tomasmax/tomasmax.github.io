@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  # Node dependencies (package.json / package-lock.json at repo root)
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait a few days after a release before proposing it
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # Astro and its integrations move together, so they share one PR,
+      # including major bumps.
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+      # Everything else: only minor and patch bumps are grouped.
+      # Major updates outside the astro group stay as individual PRs.
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions versions used in .github/workflows/*.yml
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        patterns:
+          - "*"
