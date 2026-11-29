@@ -26,6 +26,7 @@ const { title, description } = Astro.props;
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
+        // eslint-disable-next-line prefer-rest-params -- gtag.js needs the Arguments object, not an array
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
