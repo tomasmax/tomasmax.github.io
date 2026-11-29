@@ -20,10 +20,10 @@ const { title, description } = Astro.props;
     <MainHead title={title} description={description} />
     <!-- Google tag (gtag.js) -->
     <script
-      type="text/partytown"
+      is:inline
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-8Y1B5SV4EL"></script>
-    <script type="text/partytown">
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);

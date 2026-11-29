@@ -2,10 +2,11 @@
 import "./index.scss";
 
 import Skill from "./Skill.astro";
-import { getDataEntryById } from "astro:content";
+import { getEntry } from "astro:content";
 import type { IconPathKey } from "../IconPaths";
 
-const skills = await getDataEntryById("home", "skills");
+const skills = await getEntry("home", "skills");
+if (!skills) throw new Error('Content entry "home/skills" not found');
 ---
 
 <section class="box skills">

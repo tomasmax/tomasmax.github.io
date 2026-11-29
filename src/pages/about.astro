@@ -6,9 +6,10 @@ import Hero from "../components/Hero.astro";
 import ResumeItem from "../components/ResumeItem.astro";
 import { Image } from "astro:assets";
 import aboutImg from "../assets/surfing.jpg";
-import { getDataEntryById } from "astro:content";
+import { getEntry } from "astro:content";
 
-const educationItems = await getDataEntryById("about", "education");
+const educationItems = await getEntry("about", "education");
+if (!educationItems) throw new Error('Content entry "about/education" not found');
 ---
 
 <BaseLayout title="About | Tomas Madariaga" description="About Tomas Madariaga">
