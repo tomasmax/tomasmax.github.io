@@ -1,7 +1,7 @@
 ---
 title: Software Engineer, Indra
 publishDate: 2016-07-01 00:00:00
-img: /assets/indra.jpg
+img: ../../assets/work/indra.jpg
 img_alt: Indra office in the background
 description: |
   Full Stack software engineer

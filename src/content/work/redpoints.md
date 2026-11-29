@@ -1,7 +1,7 @@
 ---
 title: Lead Front End Engineer, Redpoints
 publishDate: 2018-11-01 00:00:00
-img: /assets/redpoints.png
+img: ../../assets/work/redpoints.png
 img_alt: Redpoints logo
 description: |
   Led front end team, architecture and development using JavaScript, React & Redux and Node.js at Redpoints.

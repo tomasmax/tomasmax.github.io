@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 
 interface Props {
   project: CollectionEntry<"work">;
@@ -10,9 +11,11 @@ const { data, id } = Astro.props.project;
 
 <a class="card" href={`/work/${id}`}>
   <span class="title">{data.title}</span>
-  <img
+  <Image
     src={data.img}
     alt={data.img_alt || ""}
+    widths={[400, 800, 1200]}
+    sizes="(min-width: 50em) calc((min(100vw, 83rem) - 7rem) / 2), calc(100vw - 3rem)"
     loading="lazy"
     decoding="async"
   />

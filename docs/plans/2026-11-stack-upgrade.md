@@ -32,7 +32,7 @@ Problemas detectados:
   optimizarlos no compensa.
 - Rama creada.
 
-## Fase 1 — Astro 3 → 7
+## Fase 1 — Astro 3 → 7 ✅
 - Actualizar `astro`, `@astrojs/mdx`, `@astrojs/sitemap`; eliminar `@astrojs/partytown`.
 - `src/content/config.ts` → `src/content.config.ts` con loaders `glob()` (`work` en md, `about`/`home` en json).
 - `entry.slug` → `entry.id`, `entry.render()` → `render(entry)`, `getDataEntryById` → `getEntry`.
@@ -40,17 +40,17 @@ Problemas detectados:
 - `site: "https://www.tomasmadariaga.com"`.
 - `.nvmrc` = 26, `engines.node >= 26`.
 
-## Fase 2 — Dependencias y tooling
+## Fase 2 — Dependencias y tooling ✅
 - `typescript@^6` y `@astrojs/check` a `devDependencies`.
 - ESLint 10 flat config (`eslint.config.js`) + `eslint-plugin-astro` + `typescript-eslint`; script `lint`.
 - Eliminar `vitest`, `eslint-plugin-react-refresh`, `sass` (convertir `src/components/skills/index.scss` a CSS).
 
-## Fase 3 — Mejoras
+## Fase 3 — Mejoras ✅
 - GA4 sin Partytown (`gtag.js` con `async`, ID `G-8Y1B5SV4EL`).
 - Fuentes self-hosted con la Fonts API de Astro (Public Sans 400/700/400i, Rubik 500/600); quitar Google Fonts.
 - `work.img` → `image()` en el schema; mover imágenes a `src/assets/work/` y renderizar con `<Image>`.
 
-## Fase 4 — CI/CD, Dependabot, auto-merge
+## Fase 4 — CI/CD, Dependabot, auto-merge ✅ (falta el PAT manual)
 - `deploy.yml`: `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`, Node 26.
 - `ci.yml` en `pull_request`: `npm ci` → `npm run lint` → `npm run build`.
 - `.github/dependabot.yml`: npm semanal (grupos `astro`, `minor-patch`, majors sueltos) + github-actions semanal, `cooldown`.
