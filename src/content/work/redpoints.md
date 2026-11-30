@@ -10,15 +10,13 @@ tags:
   - React
   - Leadership
   - Mentoring
+role: Lead Front End Engineer
+company: Redpoints
+companyUrl: https://www.redpoints.com//
+start: 2018-01-01
+end: 2018-12-01
+location: Barcelona
 ---
-
-## Lead Front End Engineer
-
-### <a href="https://www.redpoints.com//">Redpoints</a>
-
-#### Jan. 2018 - Dec. 2018
-
-#### Barcelona
 
 - Led Front-End architecture and development using JavaScript, React & Redux and Node.js at Redpoints, the world class smart software suites for brand protection.
 

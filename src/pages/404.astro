@@ -4,5 +4,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+	<main class="wrapper not-found">
+		<div class="numeral" aria-hidden="true">
+			<span>404</span>
+			<svg viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+				<path d="M0 300V120A120 120 0 0 1 120 0H1000V300Z" />
+			</svg>
+		</div>
+		<Hero title="Page Not Found" tagline="Not found" />
+	</main>
 </BaseLayout>
+
+<style>
+	.not-found {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+		padding-top: clamp(2.5rem, 6vw, 5rem);
+		padding-bottom: var(--section-gap);
+	}
+
+	.numeral {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		background-color: var(--paper);
+		font-family: var(--font-display);
+		font-weight: 900;
+		font-size: clamp(9rem, 42vw, 34rem);
+		line-height: 0.8;
+		padding-top: 0.12em;
+		letter-spacing: -0.03em;
+		color: var(--mass);
+	}
+
+	.numeral span {
+		display: block;
+		margin-left: -0.04em;
+	}
+
+	/* The base of the numeral is cut by a form in the paper colour, so the
+	   black form and the numeral read as one sculpture. */
+	.numeral svg {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 62%;
+		height: 26%;
+		mix-blend-mode: difference;
+	}
+
+	.numeral path {
+		fill: var(--shape-fill);
+	}
+</style>
