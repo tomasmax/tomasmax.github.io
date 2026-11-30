@@ -1,0 +1,43 @@
+# Auto-merges Dependabot pull requests that contain only patch or minor updates.
+#
+# - Uses `pull_request` (not `pull_request_target`). Dependabot-triggered runs
+#   receive Dependabot secrets, and no untrusted code is checked out.
+# - The merge is queued with `gh pr merge --auto`, so it only happens once the
+#   required status checks pass. Those checks are enforced by a repository
+#   ruleset, not by this file.
+# - Major updates are never merged here. For grouped PRs, fetch-metadata reports
+#   the highest update type in the group, so a group containing a major bump is
+#   skipped.
+# - The merge uses AUTOMERGE_TOKEN, a fine-grained PAT that must exist as a
+#   *Dependabot* secret (Settings > Secrets and variables > Dependabot). It is
+#   not a regular Actions secret. A merge made with GITHUB_TOKEN would not
+#   trigger the deploy workflow, so the PAT is required.
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    name: auto-merge minor and patch
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Queue squash auto-merge for minor and patch updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}

@@ -1,14 +1,18 @@
+import type { SchemaContext } from "astro/content/config";
 import { z } from "astro/zod";
 import { iconPathKeys } from "../components/IconPaths";
 
-const WorkSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  publishDate: z.coerce.date(),
-  tags: z.array(z.string()),
-  img: z.string(),
-  img_alt: z.string().optional()
-});
+// `img` is a path relative to the Markdown file and resolves to ImageMetadata,
+// so it is processed by astro:assets and rendered with <Image>.
+const WorkSchema = ({ image }: SchemaContext) =>
+  z.object({
+    title: z.string(),
+    description: z.string(),
+    publishDate: z.coerce.date(),
+    tags: z.array(z.string()),
+    img: image(),
+    img_alt: z.string().optional()
+  });
 
 const ResumeItemSchema = z.object({
   date: z.string(),

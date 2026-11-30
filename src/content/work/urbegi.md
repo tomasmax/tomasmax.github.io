@@ -1,7 +1,7 @@
 ---
 title: Software Engineer, Urbegi
 publishDate: 2014-12-01 00:00:00
-img: /assets/urbegi.jpg
+img: ../../assets/work/urbegi.jpg
 img_alt: Urbegi logo.
 description: |
   Freelance Full Stack software engineer

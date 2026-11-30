@@ -1,5 +1,5 @@
 ---
-import type { z } from "astro:content";
+import type { z } from "astro/zod";
 import type { ResumeItemSchema } from "../schemas";
 
 type Props = z.infer<typeof ResumeItemSchema>;

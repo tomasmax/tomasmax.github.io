@@ -1,7 +1,7 @@
 ---
 title: Senior Software Engineer, Adevinta
 publishDate: 2023-11-29 00:00:00
-img: /assets/adevinta.jpg
+img: ../../assets/work/adevinta.jpg
 img_alt: Adevinta company office in Barcelona
 description: |
   Senior Full Stack Software engineer in Adevinta for more than 4 years. Building performant marketplaces for international markets.
