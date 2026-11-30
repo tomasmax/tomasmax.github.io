@@ -15,7 +15,9 @@
     "lint": "eslint .",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node scripts/smoke-test.mjs"
+    "test": "npm run test:unit && npm run test:smoke",
+    "test:unit": "vitest run",
+    "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -29,7 +31,8 @@
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.14.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=26"

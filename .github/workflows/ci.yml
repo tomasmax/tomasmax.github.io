@@ -34,5 +34,5 @@ jobs:
       - name: Build (includes astro check typecheck)
         run: npm run build
 
-      - name: Smoke test built site
+      - name: Unit + smoke tests
         run: npm test
