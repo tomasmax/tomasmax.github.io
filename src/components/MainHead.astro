@@ -22,33 +22,43 @@ const {
 <title>{title}</title>
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<Font cssVariable="--font-public-sans" preload={[{ weight: 400, style: "normal" }]} />
-<Font cssVariable="--font-rubik" preload />
+<Font cssVariable="--font-display-face" preload />
+<Font cssVariable="--font-body-face" preload={[{ weight: 400, style: "normal" }]} />
 <script is:inline>
-  // This code is inlined in the head to make dark mode instant & blocking.
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-  const isDark = getThemePreference() === "dark";
-  document.documentElement.classList[isDark ? "add" : "remove"]("theme-dark");
-  document
-    .querySelector('meta[name="color-scheme"]')
-    .setAttribute("content", isDark ? "dark" : "light");
+  // Runs in the head so the theme applies before first paint.
+  // The visitor's explicit choice is stored under "theme-choice" by ThemeToggle
+  // and nothing else is persisted: without a choice, the OS preference is
+  // followed, including when it changes while the page is open.
+  (() => {
+    const CHOICE_KEY = "theme-choice";
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const readChoice = () => {
+      try {
+        return localStorage.getItem(CHOICE_KEY);
+      } catch {
+        return null;
+      }
+    };
+    const apply = (dark) => {
+      document.documentElement.classList.toggle("theme-dark", dark);
+      document
+        .querySelector('meta[name="color-scheme"]')
+        ?.setAttribute("content", dark ? "dark" : "light");
+    };
 
-  if (typeof localStorage !== "undefined") {
-    // Watch the document element and persist user preference when it changes.
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("theme-dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
+    // Earlier versions saved the theme on every class change, which froze the
+    // OS theme for returning visitors. Drop that value once.
+    try {
+      localStorage.removeItem("theme");
+    } catch {
+      // Storage can be blocked (private mode); the OS preference still applies.
+    }
+
+    const choice = readChoice();
+    apply(choice ? choice === "dark" : systemDark.matches);
+
+    systemDark.addEventListener("change", (event) => {
+      if (!readChoice()) apply(event.matches);
     });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-  }
+  })();
 </script>

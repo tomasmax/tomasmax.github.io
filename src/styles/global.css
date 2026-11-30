@@ -1,142 +1,42 @@
-/* Global variables */
+/* Design tokens. Colours use light-dark(); the resolved colour scheme comes from
+   the color-scheme declaration below, which MainHead and ThemeToggle keep in
+   sync with the theme (OS preference unless the visitor picked one). */
 :root {
-  /* Colors */
-  --gray-0: #090b11;
-  --gray-50: #141925;
-  --gray-100: #283044;
-  --gray-200: #3d4663;
-  --gray-300: #505d84;
-  --gray-400: #6474a2;
-  --gray-500: #8490b5;
-  --gray-600: #a3acc8;
-  --gray-700: #c3cadb;
-  --gray-800: #e3e6ee;
-  --gray-900: #f3f4f7;
-  --gray-999-basis: 0, 0%, 100%;
-  --gray-999_40: hsla(var(--gray-999-basis), 0.4);
-  --gray-999: #ffffff;
+  /* Colour: Atlantic palette (see docs/plans/2026-11-redesign.md) */
+  --ink: light-dark(#13212b, #e4ecec);
+  --foam: light-dark(#f4f7f6, #0d1a22);
+  --atlantic: light-dark(#0f5c6e, #5fb3b3);
+  --swell: light-dark(#5fb3b3, #2d7f8c);
+  --buoy: #f2c14e;
+  --muted: light-dark(#4e6470, #9db1b6);
+  --line: light-dark(#d5e0e0, #1f333d);
 
-  --accent-light: #c561f6;
-  --accent-regular: #7611a6;
-  --accent-dark: #1c0056;
-  --accent-overlay: hsla(280, 89%, 67%, 0.33);
-  --accent-subtle-overlay: var(--accent-overlay);
-  --accent-text-over: var(--gray-999);
+  /* Type: Bricolage Grotesque (display), Atkinson Hyperlegible Next (body).
+     Scale: major third (1.25) from 0.8rem. */
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+  --font-body: var(--font-body-face), system-ui, sans-serif;
+  --text-xs: 0.8rem;
+  --text-sm: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.563rem;
+  --text-xl: 1.953rem;
+  --text-2xl: 2.441rem;
+  --text-3xl: 3.052rem;
 
-  --link-color: var(--accent-regular);
-
-  /* Gradients */
-  --gradient-stop-1: var(--accent-light);
-  --gradient-stop-2: var(--accent-regular);
-  --gradient-stop-3: var(--accent-dark);
-  --gradient-subtle: linear-gradient(
-    150deg,
-    var(--gray-900) 19%,
-    var(--gray-999) 150%
-  );
-  --gradient-accent: linear-gradient(
-    150deg,
-    var(--gradient-stop-1),
-    var(--gradient-stop-2),
-    var(--gradient-stop-3)
-  );
-  --gradient-accent-orange: linear-gradient(
-    150deg,
-    #ca7879,
-    var(--accent-regular),
-    var(--accent-dark)
-  );
-  --gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));
-
-  /* Shadows */
-  --shadow-sm: 0px 6px 3px rgba(9, 11, 17, 0.01),
-    0px 4px 2px rgba(9, 11, 17, 0.01), 0px 2px 2px rgba(9, 11, 17, 0.02),
-    0px 0px 1px rgba(9, 11, 17, 0.03);
-  --shadow-md: 0px 28px 11px rgba(9, 11, 17, 0.01),
-    0px 16px 10px rgba(9, 11, 17, 0.03), 0px 7px 7px rgba(9, 11, 17, 0.05),
-    0px 2px 4px rgba(9, 11, 17, 0.06);
-  --shadow-lg: 0px 62px 25px rgba(9, 11, 17, 0.01),
-    0px 35px 21px rgba(9, 11, 17, 0.05), 0px 16px 16px rgba(9, 11, 17, 0.1),
-    0px 4px 9px rgba(9, 11, 17, 0.12);
-
-  /* Text Sizes */
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.125rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2.125rem;
-  --text-3xl: 2.625rem;
-  --text-4xl: 3.5rem;
-  --text-5xl: 4.5rem;
-
-  /* Fonts */
-  --font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  --font-body: var(--font-public-sans), var(--font-system);
-  --font-brand: var(--font-rubik), var(--font-system);
-
-  /* Transitions */
-  --theme-transition: 0.2s ease-in-out;
+  /* Shape and layout */
+  --radius: 0.375rem;
+  --measure: 68ch;
+  --content-width: 72rem;
+  --gutter: 1rem;
+  --gutter-lg: 1.5rem;
 }
 
-:root.theme-dark {
-  --gray-0: #ffffff;
-  --gray-50: #f3f4f7;
-  --gray-100: #e3e6ee;
-  --gray-200: #c3cadb;
-  --gray-300: #a3acc8;
-  --gray-400: #8490b5;
-  --gray-500: #6474a2;
-  --gray-600: #505d84;
-  --gray-700: #3d4663;
-  --gray-800: #283044;
-  --gray-900: #141925;
-  --gray-999-basis: 225, 31%, 5%;
-  --gray-999: #090b11;
-
-  --accent-light: #1c0056;
-  --accent-regular: #7611a6;
-  --accent-dark: #c561f6;
-  --accent-overlay: hsla(280, 89%, 67%, 0.33);
-  --accent-subtle-overlay: hsla(281, 81%, 36%, 0.33);
-  --accent-text-over: var(--gray-0);
-
-  --link-color: var(--accent-dark);
-
-  --gradient-stop-1: #4c11c6;
-  --gradient-subtle: linear-gradient(
-    150deg,
-    var(--gray-900) 19%,
-    var(--gray-999) 81%
-  );
-  --gradient-accent-orange: linear-gradient(
-    150deg,
-    #ca7879,
-    var(--accent-regular),
-    var(--accent-light)
-  );
-  --gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));
-
-  --shadow-sm: 0px 6px 3px rgba(255, 255, 255, 0.01),
-    0px 4px 2px rgba(255, 255, 255, 0.01), 0px 2px 2px rgba(255, 255, 255, 0.02),
-    0px 0px 1px rgba(255, 255, 255, 0.03);
-  --shadow-md: 0px 28px 11px rgba(255, 255, 255, 0.01),
-    0px 16px 10px rgba(255, 255, 255, 0.03),
-    0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
-  --shadow-lg: 0px 62px 25px rgba(255, 255, 255, 0.01),
-    0px 35px 21px rgba(255, 255, 255, 0.05),
-    0px 16px 16px rgba(255, 255, 255, 0.1),
-    0px 4px 9px rgba(255, 255, 255, 0.12);
-}
-
-/* Native UI (scrollbars, form controls) follows the theme. The inline script in
-   MainHead writes the resolved theme into the color-scheme meta, which is read
-   before stylesheets apply; the class-based theme still drives page colours. */
 :root {
   color-scheme: light dark;
 }
 
+/* The inline script in MainHead and the theme toggle write the resolved theme
+   into the color-scheme meta, which is read before stylesheets apply. */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
 }
@@ -145,20 +45,22 @@
   color-scheme: light;
 }
 
-/* Keep the document (not <body>) as the scroll container: no height clamp on
-   html/body. clip does not create a scroll container, unlike hidden. */
+/* The document (not <body>) is the scroll container. */
 body {
   overflow-x: clip;
-  background-color: var(--gray-999);
-  color: var(--gray-200);
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--foam);
+  color: var(--ink);
   font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
 }
 
 *,
-*::after,
-*::before {
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
 }
@@ -169,41 +71,55 @@ img {
 }
 
 a {
-  color: var(--link-color);
+  color: var(--atlantic);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  /* Buoy ring plus an ink halo so focus passes 3:1 on the light background too. */
+  outline: 3px solid var(--buoy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--ink);
 }
 
 h1,
 h2,
-h3,
-h4,
-h5 {
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
   line-height: 1.1;
-  font-family: var(--font-brand);
-  font-weight: 600;
-  color: var(--gray-100);
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-5xl);
+  font-size: var(--text-3xl);
+  font-weight: 700;
 }
 
 h2 {
-  font-size: var(--text-4xl);
-}
-
-h3 {
-  font-size: var(--text-3xl);
-}
-
-h4 {
-  font-size: var(--text-2xl);
-}
-
-h5 {
   font-size: var(--text-xl);
 }
 
-/* Utilities */
+h3 {
+  font-size: var(--text-md);
+}
+
+p {
+  max-width: var(--measure);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
 
 .sr-only {
   position: absolute;
@@ -217,51 +133,9 @@ h5 {
   border-width: 0;
 }
 
-.wrapper {
-  width: 100%;
-  max-width: 83rem;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-}
-
-.stack-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.gap-2 {
-  gap: 0.5rem;
-}
-.gap-4 {
-  gap: 1rem;
-}
-.gap-8 {
-  gap: 2rem;
-}
-.gap-10 {
-  gap: 2.5rem;
-}
-.gap-15 {
-  gap: 3.75rem;
-}
-.gap-20 {
-  gap: 5rem;
-}
-.gap-30 {
-  gap: 7.5rem;
-}
-.gap-48 {
-  gap: 12rem;
-}
-
 /* Cross-document navigations between the work list and work detail pages
-   morph the shared work image (view-transition-name: work-<id>). */
+   morph the shared work image (view-transition-name: work-<id>). This is the
+   only motion on the site. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -269,31 +143,7 @@ h5 {
 }
 
 @media (min-width: 50em) {
-  .stack-row {
-    flex-direction: row;
-  }
-  .lg\:gap-2 {
-    gap: 0.5rem;
-  }
-  .lg\:gap-4 {
-    gap: 1rem;
-  }
-  .lg\:gap-8 {
-    gap: 2rem;
-  }
-  .lg\:gap-10 {
-    gap: 2.5rem;
-  }
-  .lg\:gap-15 {
-    gap: 3.75rem;
-  }
-  .lg\:gap-20 {
-    gap: 5rem;
-  }
-  .lg\:gap-30 {
-    gap: 7.5rem;
-  }
-  .lg\:gap-48 {
-    gap: 12rem;
+  .wrapper {
+    padding-inline: var(--gutter-lg);
   }
 }
