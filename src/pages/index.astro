@@ -1,261 +1,234 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import { Image } from "astro:assets";
 import portraitImg from "../assets/portrait.jpg";
 
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+// Layout import: provides <head>, <nav>, <footer> etc.
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Component Imports
 import CallToAction from "../components/CallToAction.astro";
-import Grid from "../components/Grid.astro";
-import Hero from "../components/Hero.astro";
+import Contact from "../components/Contact.astro";
 import Icon from "../components/Icon.astro";
 import Pill from "../components/Pill.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
-import { latestWork } from "../lib/work";
+import Timeline from "../components/Timeline.astro";
+import { sortByNewest } from "../lib/work";
 
-// Page section components
-import ContactCTA from "../components/ContactCTA.astro";
-import Skills from "../components/skills/Skills.astro";
+// Full work history, newest first (current role first).
+const experience = sortByNewest(await getCollection("work"));
 
-// Content Fetching: List four most recent work projects
-const projects = latestWork(await getCollection("work"), 4);
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/core-concepts/astro-components/
+const skills = await getEntry("home", "skills");
+if (!skills) throw new Error('Content entry "home/skills" not found');
 ---
 
 <BaseLayout>
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper stack gap-8 lg:gap-20">
-      <header class="hero">
-        <Hero
-          title="Hello, my name is Tomas Madariaga"
-          tagline="I'm an Experienced Full Stack Software Engineer dedicated to fostering teamwork and unlocking digital possibilities for seamless web experiences."
-          align="start"
-        >
-          <div class="roles">
-            <Pill><Icon icon="code" size="1.33em" /> Software Engineering</Pill>
-            <Pill><Icon icon="graduation-cap" size="1.33em" /> Mentoring</Pill>
-            <Pill><Icon icon="crown" size="1.33em" /> Leadership</Pill>
-          </div>
-        </Hero>
-
-        <Image
-          src={portraitImg}
-          alt="Tomas Madariaga smiling in a white shirt and sunglasses"
-          widths={[400, 800, 1200]}
-          width="480"
-          height="620"
-          sizes={`(max-width: 360px) 400px, (max-width: 720px) 800px, (max-width: 1600px) 1200px`}
-          loading="eager"
-        />
-      </header>
-
-      <Skills />
-    </div>
-
-    <main class="wrapper stack gap-20 lg:gap-48">
-      <section class="section with-background with-cta">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Selected Work</h3>
-          <p>Take a look below at my most recent work.</p>
-        </header>
-
-        <div class="gallery">
-          <Grid variant="offset">
-            {
-              projects.map((project) => (
-                <li>
-                  <PortfolioPreview project={project} />
-                </li>
-              ))
-            }
-          </Grid>
+  <main class="wrapper home">
+    <section class="hero">
+      <div class="intro">
+        <h1>
+          <span class="lede">Hello, my name is</span>
+          <span class="name"><span class="block">Tomas</span> <span class="block">Madariaga</span></span>
+        </h1>
+        <p class="tagline">
+          I'm an Experienced Full Stack Software Engineer dedicated to fostering teamwork and unlocking digital possibilities for seamless web experiences.
+        </p>
+        <div class="roles">
+          <Pill><Icon icon="code" size="1.1em" /> Software Engineering</Pill>
+          <Pill><Icon icon="graduation-cap" size="1.1em" /> Mentoring</Pill>
+          <Pill><Icon icon="crown" size="1.1em" /> Leadership</Pill>
         </div>
-
-        <div class="cta">
-          <CallToAction href="/work/">
-            View All
-            <Icon icon="arrow-right" size="1.2em" />
-          </CallToAction>
+        <div class="actions">
+          <CallToAction variant="primary" href="mailto:madariaga.tomas@gmail.com">Send Me a Message</CallToAction>
+          <CallToAction href="/work/">View All</CallToAction>
         </div>
-      </section>
+      </div>
 
-      <section class="section with-background bg-variant">
-        <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Technical skills</h3>
-          <p>I can say I’m quite good at</p>
-        </header>
+      <Image
+        class="portrait"
+        src={portraitImg}
+        alt="Tomas Madariaga smiling in a white shirt and sunglasses"
+        widths={[320, 640]}
+        width="480"
+        height="600"
+        sizes="(min-width: 50em) 22rem, min(18rem, 100vw - 2rem)"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
 
-        <div class="gallery">
-          <Grid variant="small">
-            {
-              [
-                "React",
-                "Node.js",
-                "Web performance",
-                "Testing / TDD",
-                "Kotlin, Ruby on Rails, Java...",
-                "PostgreSQL, MongoDB",
-                "Observability",
-              ].map((skill) => (
-                <li class="skill-card">
-                  <p>{skill}</p>
-                </li>
-              ))
-            }
-          </Grid>
-        </div>
-      </section>
-    </main>
+    <section class="section" aria-labelledby="what-i-do">
+      <h2 id="what-i-do">What I do</h2>
+      <ul class="columns">
+        {
+          skills.data.map((skill) => (
+            <li>
+              <h3>{skill.title}</h3>
+              <p>{skill.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-    <ContactCTA />
-  </div>
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <Timeline entries={experience} />
+    </section>
+
+    <section class="section" aria-labelledby="technical-skills">
+      <h2 id="technical-skills">Technical skills</h2>
+      <p class="lead">I can say I’m quite good at</p>
+      <ul class="inline-list">
+        <li>React</li>
+        <li>Node.js</li>
+        <li>Web performance</li>
+        <li>Testing / TDD</li>
+        <li>Kotlin, Ruby on Rails, Java...</li>
+        <li>PostgreSQL, MongoDB</li>
+        <li>Observability</li>
+      </ul>
+    </section>
+
+    <Contact />
+  </main>
 </BaseLayout>
 
 <style>
+  .home {
+    display: grid;
+    gap: 5rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Hero */
   .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  h1 {
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: var(--text-md);
+    font-weight: 400;
+    font-family: var(--font-body);
+    color: var(--muted);
+  }
+
+  .name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    color: var(--ink);
+  }
+
+  .block {
+    display: block;
+  }
+
+  .tagline {
+    font-size: var(--text-md);
+    color: var(--ink);
   }
 
   .roles {
     display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  .hero img {
-    aspect-ratio: 5 / 4;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .portrait {
+    width: min(18rem, 100%);
+    height: auto;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
+    border-radius: var(--radius);
   }
 
-  @media (min-width: 50em) {
-    .hero {
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      padding-inline: 2.5rem;
-      gap: 3.75rem;
-    }
-
-    .roles {
-      margin-top: 0.5rem;
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .hero img {
-      aspect-ratio: 3 / 4;
-      border-radius: 4.5rem;
-      object-fit: cover;
-    }
-  }
-
-  /* ====================================================== */
-
+  /* Sections */
   .section {
     display: grid;
     gap: 2rem;
   }
 
-  .with-background {
-    position: relative;
+  .section h2 {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
   }
 
-  .with-background::before {
-    --hero-bg: var(--bg-image-subtle-2);
-
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 50%;
-    width: 100vw;
-    aspect-ratio: calc(2.25 / var(--bg-scale));
-    top: 0;
-    transform: translateY(-75%) translateX(-50%);
-    background:
-      url("/assets/backgrounds/noise.png") top center/220px repeat,
-      var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-      var(--gray-999);
-    background-blend-mode: overlay, normal, normal, normal;
-    mix-blend-mode: var(--bg-blend-mode);
-    z-index: -1;
+  .lead {
+    color: var(--muted);
   }
 
-  .with-background.bg-variant::before {
-    --hero-bg: var(--bg-image-subtle-1);
+  .columns {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .section-header {
-    justify-self: center;
-    text-align: center;
-    max-width: 50ch;
-    font-size: var(--text-md);
-    color: var(--gray-300);
+  .columns h3 {
+    margin-bottom: 0.5rem;
   }
 
-  .section-header h3 {
-    font-size: var(--text-2xl);
+  .columns p {
+    color: var(--muted);
   }
 
-  @media (min-width: 50em) {
-    .section {
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-areas: "header header header header" "gallery gallery gallery gallery";
-      gap: 5rem;
-    }
-
-    .section.with-cta {
-      grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
-    }
-
-    .section-header {
-      grid-area: header;
-      font-size: var(--text-lg);
-    }
-
-    .section-header h3 {
-      font-size: var(--text-4xl);
-    }
-
-    .with-cta .section-header {
-      justify-self: flex-start;
-      text-align: left;
-    }
-
-    .gallery {
-      grid-area: gallery;
-    }
-
-    .cta {
-      grid-area: cta;
-    }
-  }
-
-  /* ====================================================== */
-
-  .skill-card {
+  .inline-list {
     display: flex;
-    height: 7rem;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid var(--gray-800);
-    border-radius: 1.5rem;
-    color: var(--gray-300);
-    background: var(--gradient-subtle);
-    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-md);
   }
 
   @media (min-width: 50em) {
-    .skill-card {
-      border-radius: 1.5rem;
-      height: 9.5rem;
+    .home {
+      gap: 7.5rem;
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .roles {
+      display: flex;
+    }
+
+    .columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    .section {
+      gap: 3rem;
     }
   }
 </style>

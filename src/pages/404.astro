@@ -4,5 +4,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+	<main class="wrapper page">
+		<Hero title="Page Not Found" tagline="Not found" />
+	</main>
 </BaseLayout>
+
+<style>
+	.page {
+		padding-top: 1rem;
+	}
+</style>

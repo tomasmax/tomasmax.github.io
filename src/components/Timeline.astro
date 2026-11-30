@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { formatPeriod } from "../lib/work";
+
+interface Props {
+  /** Entries in display order (callers pass sortByNewest output). */
+  entries: CollectionEntry<"work">[];
+  /** Show a small image per row; the image keeps the view-transition name used by the detail page. */
+  thumbnails?: boolean;
+  /** Heading level for the row titles, so the list sits correctly under its page's headings. */
+  headingTag?: "h2" | "h3";
+}
+
+const { entries, thumbnails = false, headingTag = "h3" } = Astro.props;
+const Heading = headingTag;
+---
+
+<ol class="timeline">
+  {
+    entries.map((entry) => {
+      const { data, id } = entry;
+      // A role without an end date is the current one.
+      const current = !data.end;
+      return (
+        <li class:list={["entry", { current, "has-thumb": thumbnails && data.img }]}>
+          <p class="period">{formatPeriod(data.start, data.end)}</p>
+          <div class="body">
+            <Heading class="title">
+              <a href={`/work/${id}/`}>{data.title}</a>
+            </Heading>
+            <p class="description">{data.description}</p>
+          </div>
+          {
+            thumbnails && data.img && (
+              <Image
+                class="thumb"
+                src={data.img}
+                alt=""
+                widths={[240, 480]}
+                sizes="(min-width: 50em) 9rem, 5.5rem"
+                loading="lazy"
+                decoding="async"
+                style={`view-transition-name: work-${id}`}
+              />
+            )
+          }
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+  }
+
+  /* Rail: runs through the centre of the dots. */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: calc(0.4375rem - 1px);
+    width: 2px;
+    background: var(--swell);
+  }
+
+  .entry {
+    position: relative;
+    display: grid;
+    gap: 0.25rem 1rem;
+    align-items: start;
+  }
+
+  .entry::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: -1.75rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    box-sizing: border-box;
+    border: 2px solid var(--swell);
+    border-radius: 50%;
+    background: var(--foam);
+  }
+
+  /* The one highlight: the current role. */
+  .entry.current::before {
+    border-color: var(--buoy);
+    background: var(--buoy);
+  }
+
+  .period {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .body {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--text-md);
+  }
+
+  /* The whole row is the link target; the title link stretches over it. */
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .title a:hover {
+    color: var(--atlantic);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .thumb {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    width: 5.5rem;
+    aspect-ratio: 4 / 3;
+    /* Logos must not be cropped: contain them on a neutral plate. */
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .entry.has-thumb .period {
+    grid-column: 1;
+  }
+
+  .entry.has-thumb .body {
+    grid-column: 1;
+  }
+
+  .entry.has-thumb {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  @media (min-width: 50em) {
+    .entry {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+
+    .entry .period {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .entry .body {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .entry.has-thumb {
+      grid-template-columns: 11rem minmax(0, 1fr) 9rem;
+    }
+
+    .entry.has-thumb .period {
+      grid-column: 1;
+    }
+
+    .entry.has-thumb .body {
+      grid-column: 2;
+    }
+
+    .thumb {
+      grid-row: 1;
+      grid-column: 3;
+      width: 9rem;
+    }
+  }
+</style>
