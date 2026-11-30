@@ -3,13 +3,12 @@ import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
 
-// Same families, weights and styles the site used to load from Google Fonts
-// (Public Sans 400/700/400i, Rubik 500/600). Font files are downloaded at build
-// time and served from /_astro/. Astro merges the two Public Sans entries.
+// Font files are downloaded at build time and served from /_astro/.
+// Anybody is a variable display face: the wdth axis (50-150) is requested
+// explicitly so `font-stretch` can drive the width of the name.
 const fontDefaults = {
   provider: fontProviders.google(),
   subsets: ["latin"],
-  fallbacks: ["sans-serif"],
   display: "swap",
 };
 
@@ -22,24 +21,26 @@ export default defineConfig({
   fonts: [
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
-      weights: [400, 700],
+      name: "Anybody",
+      cssVariable: "--font-display",
+      weights: ["100 900"],
       styles: ["normal"],
+      fallbacks: ["system-ui", "sans-serif"],
+      options: {
+        experimental: {
+          variableAxis: {
+            wdth: [["50", "150"]],
+          },
+        },
+      },
     },
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
-      weights: [400],
-      styles: ["italic"],
-    },
-    {
-      ...fontDefaults,
-      name: "Rubik",
-      cssVariable: "--font-rubik",
-      weights: [500, 600],
-      styles: ["normal"],
+      name: "Newsreader",
+      cssVariable: "--font-serif",
+      weights: [400, 600],
+      styles: ["normal", "italic"],
+      fallbacks: ["Georgia", "serif"],
     },
   ],
   integrations: [mdx(), sitemap()],

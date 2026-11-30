@@ -1,0 +1,154 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { formatPeriod } from "../lib/work";
+
+interface Props {
+  work: CollectionEntry<"work">;
+  /** Show the duotone thumbnail (work list page). */
+  thumb?: boolean;
+}
+
+const { work, thumb = false } = Astro.props;
+const { data, id } = work;
+const href = `/work/${id}/`;
+const period = formatPeriod(data.start, data.end);
+---
+
+<article class:list={["item", { "with-thumb": thumb }]}>
+  {
+    thumb && (
+      <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+        <Image
+          src={data.img}
+          alt=""
+          widths={[320, 640]}
+          sizes="(min-width: 50em) 14rem, 6.5rem"
+          loading="lazy"
+          decoding="async"
+          style={`view-transition-name: work-${id}`}
+        />
+      </a>
+    )
+  }
+  <div class="text">
+    <p class="period"><time datetime={data.start.toISOString().slice(0, 7)}>{period}</time></p>
+    <h3 class="role"><a href={href}>{data.role}</a></h3>
+    <p class="company">
+      {data.companyUrl ? <a href={data.companyUrl}>{data.company}</a> : data.company}
+    </p>
+    <p class="description">{data.description.trim()}</p>
+  </div>
+</article>
+
+<style>
+  .item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem 1.25rem;
+    padding-block: 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+
+  .item.with-thumb {
+    grid-template-columns: 6.5rem 1fr;
+    align-items: start;
+  }
+
+  .thumb {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    background: var(--klein);
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  .thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: screen;
+  }
+
+  .text {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item.with-thumb .text {
+    grid-column: 2;
+  }
+
+  .period {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
+  }
+
+  .role {
+    font-size: var(--text-lg);
+    margin-block: 0.25rem;
+  }
+
+  .role a {
+    color: var(--ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .company {
+    font-size: var(--text-md);
+  }
+
+  .description {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 50em) {
+    .item {
+      grid-template-columns: 9rem 1fr;
+      gap: 0 3rem;
+      padding-block: 2.5rem;
+    }
+
+    .item.with-thumb {
+      grid-template-columns: 14rem 9rem 1fr;
+    }
+
+    .item .text {
+      display: contents;
+    }
+
+    .period {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .role,
+    .company,
+    .description {
+      grid-column: 2;
+    }
+
+    .role {
+      margin-top: 0;
+    }
+
+    .item.with-thumb .thumb {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    .item.with-thumb .period {
+      grid-column: 2;
+    }
+
+    .item.with-thumb .role,
+    .item.with-thumb .company,
+    .item.with-thumb .description {
+      grid-column: 3;
+    }
+  }
+</style>
