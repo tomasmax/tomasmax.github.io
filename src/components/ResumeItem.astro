@@ -7,39 +7,36 @@ type Props = z.infer<typeof ResumeItemSchema>;
 const { date, title, description } = Astro.props;
 ---
 
-<p class="date">{date}</p>
-<div class="content">
-  <h3 class="item-title">
-    {title}
-  </h3>
-  <p>{description}</p>
-</div>
+<article class="item">
+  <p class="date tabular">{date}</p>
+  <div class="content">
+    <h3>{title}</h3>
+    <p class="description">{description}</p>
+  </div>
+</article>
 
 <style>
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding: 1.75rem 0 2rem;
+    border-top: 1px solid var(--stone-rule);
+  }
+
   .date {
-    grid-column-start: 1;
-    font-size: var(--text-lg);
-    color: var(--gray-0);
+    font-size: var(--text-small);
+    color: var(--stone);
   }
 
-  .item-title {
-    grid-column: 2 / 4;
-    font-size: var(--text-lg);
-    color: var(--gray-0);
+  .description {
+    margin-top: 0.5rem;
+    color: var(--stone);
   }
 
-  .content {
-    grid-column: 2 / 4;
-  }
-
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
+  @media (min-width: 50em) {
+    .item {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
   }
 </style>

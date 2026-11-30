@@ -3,11 +3,10 @@ import { getCollection } from "astro:content";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ContactCTA from "../components/ContactCTA.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
-import Hero from "../components/Hero.astro";
-import Grid from "../components/Grid.astro";
 import CallToAction from "../components/CallToAction.astro";
+import CarvedColumn from "../components/CarvedColumn.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import { sortByNewest } from "../lib/work";
 
@@ -18,40 +17,56 @@ const projects = sortByNewest(await getCollection("work"));
   title="My Work | Tomas Madariaga"
   description="Learn about Tomas Madariaga's professional experience"
 >
-  <div class="stack gap-20">
-    <main class="wrapper stack gap-8">
-      <div class="stack-row">
-        <Hero
-          title="My Work"
-          tagline="See my professional experience"
-          align="start"
-        />
-        <div class="cta">
-          <CallToAction
-            href="https://drive.google.com/file/d/1goMRl5Tg_iaXbeuJKbjmVRnPtfA1wJfV/view?usp=sharing"
-          >
-            Get my CV document
-            <Icon icon="read-cv-logo" size="1.2em" />
-          </CallToAction>
-        </div>
+  <main class="wrapper">
+    <div class="intro">
+      <Hero title="My Work" tagline="See my professional experience" />
+      <div class="cv">
+        <CallToAction
+          variant="text"
+          href="https://drive.google.com/file/d/1goMRl5Tg_iaXbeuJKbjmVRnPtfA1wJfV/view?usp=sharing"
+        >
+          Get my CV document
+          <Icon icon="read-cv-logo" size="1.2em" />
+        </CallToAction>
       </div>
-      <Grid variant="offset">
-        {
-          projects.map((project) => (
-            <li>
-              <PortfolioPreview project={project} />
-            </li>
-          ))
-        }
-      </Grid>
-    </main>
-    <ContactCTA />
-  </div>
+    </div>
+
+    <div class="column-wrap">
+      <CarvedColumn entries={projects} thumbs heading={2} />
+    </div>
+  </main>
+  <ContactCTA />
 </BaseLayout>
 
 <style>
-  .cta {
-    margin: auto;
-    flex-grow: 0.6;
+  main {
+    padding-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .cv {
+    margin-bottom: 1rem;
+  }
+
+  .column-wrap {
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 50em) {
+    .intro {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 3rem;
+    }
+
+    .cv {
+      margin-bottom: 1.5rem;
+    }
   }
 </style>

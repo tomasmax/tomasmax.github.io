@@ -1,46 +1,76 @@
 ---
 import CallToAction from "./CallToAction.astro";
 import Icon from "./Icon.astro";
+
+const email = "madariaga.tomas@gmail.com";
 ---
 
-<aside>
-  <h2>Let's explore opportunities together!</h2>
-  <CallToAction href="mailto:madariaga.tomas@gmail.com">
-    Send Me a Message
-    <Icon icon="paper-plane-tilt" size="1.2em" />
-  </CallToAction>
+<aside class="contact">
+  <svg class="fragment" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M400 0V300H120V150A150 150 0 0 0 270 0Z" />
+  </svg>
+  <div class="content">
+    <h2>Let's explore opportunities together!</h2>
+    <p class="email"><a href={`mailto:${email}`}>{email}</a></p>
+    <CallToAction href={`mailto:${email}`}>
+      Send Me a Message
+      <Icon icon="paper-plane-tilt" size="1.2em" />
+    </CallToAction>
+  </div>
 </aside>
 
 <style>
-  aside {
+  .contact {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: var(--section-gap);
+    padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+    border-top: 1px solid var(--stone-rule);
+    background-color: var(--lime-wash);
+  }
+
+  .content {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 3rem;
-    border-top: 1px solid var(--gray-800);
-    border-bottom: 1px solid var(--gray-800);
-    padding: 5rem 1.5rem;
-    background-color: var(--gray-999_40);
-    box-shadow: var(--shadow-sm);
+    align-items: flex-start;
+    gap: 2.5rem;
+    max-width: 62rem;
   }
 
   h2 {
-    font-size: var(--text-xl);
-    text-align: center;
-    max-width: 15ch;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.92;
+    max-width: 12ch;
+  }
+
+  .email {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+  }
+
+  .email a {
+    font-weight: 600;
+  }
+
+  /* Black form entering from the right edge of the page. */
+  .fragment {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+    height: 62%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .fragment path {
+    fill: var(--mass);
   }
 
   @media (min-width: 50em) {
-    aside {
-      padding: 7.5rem;
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-
-    h2 {
-      font-size: var(--text-3xl);
-      text-align: left;
+    .contact {
+      padding: 9rem var(--gutter);
     }
   }
 </style>

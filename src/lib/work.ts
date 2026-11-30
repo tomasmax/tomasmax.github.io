@@ -24,3 +24,27 @@ const monthYear = new Intl.DateTimeFormat("en", {
 export function formatPeriod(start: Date, end?: Date): string {
   return `${monthYear.format(start)} – ${end ? monthYear.format(end) : "Present"}`;
 }
+
+/** Anything with a work id and a start/end date range (open role when `end` is missing). */
+export type Tenured = { id: string; data: { start: Date; end?: Date | undefined } };
+
+/** Whole calendar months of a role (UTC); an open role runs until `now`. At least one month. */
+export function tenureMonths(start: Date, end: Date | undefined, now: Date): number {
+  const to = end ?? now;
+  const months =
+    (to.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+    (to.getUTCMonth() - start.getUTCMonth());
+  return Math.max(months, 1);
+}
+
+/** Each role's tenure as a share of the longest one, keyed by entry id (0 < share <= 1). */
+export function tenureShares<T extends Tenured>(
+  entries: readonly T[],
+  now: Date = new Date(),
+): Map<string, number> {
+  const months = new Map(
+    entries.map((e) => [e.id, tenureMonths(e.data.start, e.data.end, now)]),
+  );
+  const longest = Math.max(1, ...months.values());
+  return new Map([...months].map(([id, m]) => [id, m / longest]));
+}

@@ -3,13 +3,11 @@ import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
 
-// Same families, weights and styles the site used to load from Google Fonts
-// (Public Sans 400/700/400i, Rubik 500/600). Font files are downloaded at build
-// time and served from /_astro/. Astro merges the two Public Sans entries.
+// Font files are downloaded from Google Fonts at build time and served from
+// /_astro/. Each family is declared once with the weights and styles the site uses.
 const fontDefaults = {
   provider: fontProviders.google(),
   subsets: ["latin"],
-  fallbacks: ["sans-serif"],
   display: "swap",
 };
 
@@ -22,24 +20,27 @@ export default defineConfig({
   fonts: [
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
-      weights: [400, 700],
+      name: "Big Shoulders",
+      cssVariable: "--font-display",
+      weights: [900],
       styles: ["normal"],
+      fallbacks: ["Arial Narrow", "sans-serif"],
     },
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
+      name: "Instrument Serif",
+      cssVariable: "--font-serif",
       weights: [400],
-      styles: ["italic"],
+      styles: ["normal", "italic"],
+      fallbacks: ["Georgia", "serif"],
     },
     {
       ...fontDefaults,
-      name: "Rubik",
-      cssVariable: "--font-rubik",
-      weights: [500, 600],
+      name: "Instrument Sans",
+      cssVariable: "--font-sans",
+      weights: [400, 600],
       styles: ["normal"],
+      fallbacks: ["system-ui", "sans-serif"],
     },
   ],
   integrations: [mdx(), sitemap()],
