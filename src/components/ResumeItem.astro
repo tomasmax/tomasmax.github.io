@@ -7,39 +7,30 @@ type Props = z.infer<typeof ResumeItemSchema>;
 const { date, title, description } = Astro.props;
 ---
 
-<p class="date">{date}</p>
-<div class="content">
-  <h3 class="item-title">
-    {title}
-  </h3>
-  <p>{description}</p>
+<div class="resume-item">
+  <p class="date">{date}</p>
+  <div class="content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
 </div>
 
 <style>
+  .resume-item {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+
   .date {
-    grid-column-start: 1;
-    font-size: var(--text-lg);
-    color: var(--gray-0);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
   }
 
-  .item-title {
-    grid-column: 2 / 4;
-    font-size: var(--text-lg);
-    color: var(--gray-0);
-  }
-
-  .content {
-    grid-column: 2 / 4;
-  }
-
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
+  @media (min-width: 50em) {
+    .resume-item {
+      grid-template-columns: 12rem 1fr;
+    }
   }
 </style>

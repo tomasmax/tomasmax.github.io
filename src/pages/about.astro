@@ -13,24 +13,25 @@ if (!educationItems) throw new Error('Content entry "about/education" not found'
 ---
 
 <BaseLayout title="About | Tomas Madariaga" description="About Tomas Madariaga">
-  <div class="stack gap-20">
-    <main class="wrapper about">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-      >
-        <Image
-          src={aboutImg}
-          alt="Tomas Madariaga focused surfing a wave"
-          widths={[240, 540, 720, aboutImg.width]}
-          width="1553"
-          height="873"
-          sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${aboutImg.width}px`}
-        />
-      </Hero>
+  <div class="wrap">
+    <Hero
+      title="About"
+      tagline="Thanks for stopping by. Read below to learn more about myself and my background."
+    >
+      <Image
+        class="about-img"
+        src={aboutImg}
+        alt="Tomas Madariaga focused surfing a wave"
+        widths={[240, 540, 720, aboutImg.width]}
+        width="1553"
+        height="873"
+        sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${aboutImg.width}px`}
+      />
+    </Hero>
 
-      <section>
-        <h2 class="section-title">Background</h2>
+    <div class="sections">
+      <section aria-labelledby="background-title">
+        <h2 id="background-title">Background</h2>
         <div class="content">
           <p>
             Experienced <b>Full Stack Software Engineer</b> with over 10 years
@@ -40,14 +41,14 @@ if (!educationItems) throw new Error('Content entry "about/education" not found'
             maintain well-tested code.
             <br /><br />
 
-             I get a kick out of solving problems and building scalable software
+            I get a kick out of solving problems and building scalable software
             that's not just performant but also easy to handle. Lately, I've been
             more into the front-end product engineering side, but using every possible
             opportunity to handle everything from the backend to the front end for
             those end-to-end features, as I love full-stack development.
             <br /><br />
 
-             I am the kind of person who pitches in wherever I can – be it tweaking
+            I am the kind of person who pitches in wherever I can – be it tweaking
             CI/CD processes, jazzing up observability, or setting up a Redis cache
             to improve performance. In addition to my technical skills, I am also
             a team player and a problem solver. I am always eager to learn new things
@@ -57,8 +58,9 @@ if (!educationItems) throw new Error('Content entry "about/education" not found'
           </p>
         </div>
       </section>
-      <section>
-        <h2 class="section-title">Education</h2>
+
+      <section aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
         {
           educationItems.data.map((education) => (
             <ResumeItem
@@ -69,52 +71,39 @@ if (!educationItems) throw new Error('Content entry "about/education" not found'
           ))
         }
       </section>
-    </main>
+    </div>
   </div>
 
   <ContactCTA />
 </BaseLayout>
 
 <style>
-  .about {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-    padding-bottom: 3.5rem;
+  :global(.about-img) {
+    width: 100%;
+    margin-top: 2rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.375rem;
   }
 
-  img {
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
+  .sections {
+    display: grid;
+    gap: 5rem;
+    padding-bottom: 6rem;
   }
 
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--gray-200);
+  h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: 1.5rem;
   }
 
-  .section-title {
-    grid-column-start: 1;
-    font-size: var(--text-xl);
-    color: var(--gray-0);
+  .content :global(b) {
+    font-weight: 600;
   }
 
   @media (min-width: 50em) {
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 60% 1fr;
-    }
-
-    .about > :global(:first-child) {
-      grid-column-start: 2;
-    }
-
-    section {
-      display: contents;
-      font-size: var(--text-lg);
+    :global(.about-img) {
+      max-width: 60rem;
     }
   }
 </style>
