@@ -31,5 +31,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Build
+      - name: Build (includes astro check typecheck)
         run: npm run build
+
+      - name: Smoke test built site
+        run: npm test
