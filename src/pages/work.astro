@@ -9,10 +9,9 @@ import Hero from "../components/Hero.astro";
 import Grid from "../components/Grid.astro";
 import CallToAction from "../components/CallToAction.astro";
 import Icon from "../components/Icon.astro";
+import { sortByNewest } from "../lib/work";
 
-const projects = (await getCollection("work")).sort(
-  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
-);
+const projects = sortByNewest(await getCollection("work"));
 ---
 
 <BaseLayout
