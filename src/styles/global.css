@@ -130,13 +130,25 @@
     0px 4px 9px rgba(255, 255, 255, 0.12);
 }
 
-html,
-body {
-  height: 100%;
-  overflow-x: hidden;
+/* Native UI (scrollbars, form controls) follows the theme. The inline script in
+   MainHead writes the resolved theme into the color-scheme meta, which is read
+   before stylesheets apply; the class-based theme still drives page colours. */
+:root {
+  color-scheme: light dark;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Keep the document (not <body>) as the scroll container: no height clamp on
+   html/body. clip does not create a scroll container, unlike hidden. */
 body {
+  overflow-x: clip;
   background-color: var(--gray-999);
   color: var(--gray-200);
   font-family: var(--font-body);
@@ -246,6 +258,14 @@ h5 {
 }
 .gap-48 {
   gap: 12rem;
+}
+
+/* Cross-document navigations between the work list and work detail pages
+   morph the shared work image (view-transition-name: work-<id>). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 @media (min-width: 50em) {

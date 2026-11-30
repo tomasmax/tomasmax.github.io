@@ -18,6 +18,7 @@ const { data, id } = Astro.props.project;
     sizes="(min-width: 50em) calc((min(100vw, 83rem) - 7rem) / 2), calc(100vw - 3rem)"
     loading="lazy"
     decoding="async"
+    style={`view-transition-name: work-${id}`}
   />
 </a>
 

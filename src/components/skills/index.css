@@ -12,7 +12,7 @@
   gap: 3rem;
 }
 
-.skills h2 {
+.skills h3 {
   font-size: var(--text-lg);
 }
 
@@ -32,7 +32,7 @@
     gap: 5rem;
   }
 
-  .skills h2 {
+  .skills h3 {
     font-size: var(--text-2xl);
   }
 }

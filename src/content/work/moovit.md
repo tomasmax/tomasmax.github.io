@@ -9,15 +9,13 @@ tags:
   - Full stack
   - React
   - Node.js
+role: Full Stack Software Engineer
+company: Moovit
+companyUrl: https://www.moovit.com/
+start: 2016-08-01
+end: 2017-08-01
+location: San Francisco, California
 ---
-
-## Full Stack Software Engineer
-
-### <a href="https://www.moovit.com/">Moovit</a>
-
-#### Aug. 2016 - Aug. 2017
-
-##### San Francisco, California
 
 - Worked hand in hand with product and UX teams to overhaul <a href="www.moovitapp.com"> www.moovitapp.com</a> 5.0 version release. For #1 transit App Worldwide present in 67 Countries, 1200 Cities, with 45+ Million users and $80 Millions of Investment.
 

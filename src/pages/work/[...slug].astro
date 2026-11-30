@@ -8,6 +8,7 @@ import ContactCTA from "../../components/ContactCTA.astro";
 import Hero from "../../components/Hero.astro";
 import Icon from "../../components/Icon.astro";
 import Pill from "../../components/Pill.astro";
+import { formatPeriod } from "../../lib/work";
 
 interface Props {
   entry: CollectionEntry<"work">;
@@ -26,6 +27,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const period = formatPeriod(entry.data.start, entry.data.end);
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -35,6 +37,22 @@ const { Content } = await render(entry);
         <div class="wrapper stack gap-2">
           <a class="back-link" href="/work/"><Icon icon="arrow-left" /> Work</a>
           <Hero title={entry.data.title} align="start">
+            <ul class="work-meta">
+              <li class="role">{entry.data.role}</li>
+              <li class="company">
+                {
+                  entry.data.companyUrl ? (
+                    <a href={entry.data.companyUrl}>{entry.data.company}</a>
+                  ) : (
+                    entry.data.company
+                  )
+                }
+              </li>
+              <li>
+                <time datetime={entry.data.start.toISOString().slice(0, 10)}>{period}</time>
+              </li>
+              {entry.data.location && <li class="location">{entry.data.location}</li>}
+            </ul>
             <div class="details">
               <div class="tags">
                 {entry.data.tags.map((tag) => <Pill>{tag}</Pill>)}
@@ -55,6 +73,7 @@ const { Content } = await render(entry);
                 sizes="min(636px, calc(100vw - 3rem))"
                 loading="eager"
                 fetchpriority="high"
+                style={`view-transition-name: work-${entry.id}`}
               />
             )
           }
@@ -76,6 +95,16 @@ const { Content } = await render(entry);
 
   .back-link {
     display: none;
+  }
+
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    padding: 0;
+    list-style: none;
+    color: var(--gray-300);
   }
 
   .details {
@@ -162,7 +191,8 @@ const { Content } = await render(entry);
       font-size: var(--text-2xl);
     }
 
-    .tags {
+    .tags,
+    .work-meta {
       justify-content: start;
     }
   }

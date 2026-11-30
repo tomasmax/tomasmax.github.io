@@ -45,11 +45,12 @@ const projects = latestWork(await getCollection("work"), 4);
         <Image
           src={portraitImg}
           alt="Tomas Madariaga smiling in a white shirt and sunglasses"
-          widths={[400, 800, 1200]}
+          widths={[480, 960]}
           width="480"
           height="620"
-          sizes={`(max-width: 360px) 400px, (max-width: 720px) 800px, (max-width: 1600px) 1200px`}
+          sizes={`(min-width: 50em) min(480px, calc((min(100vw, 83rem) - 11.75rem) * 0.4)), min(480px, calc(100vw - 3rem))`}
           loading="eager"
+          fetchpriority="high"
         />
       </header>
 
@@ -59,7 +60,7 @@ const projects = latestWork(await getCollection("work"), 4);
     <main class="wrapper stack gap-20 lg:gap-48">
       <section class="section with-background with-cta">
         <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Selected Work</h3>
+          <h2>Selected Work</h2>
           <p>Take a look below at my most recent work.</p>
         </header>
 
@@ -85,7 +86,7 @@ const projects = latestWork(await getCollection("work"), 4);
 
       <section class="section with-background bg-variant">
         <header class="section-header stack gap-2 lg:gap-4">
-          <h3>Technical skills</h3>
+          <h2>Technical skills</h2>
           <p>I can say I’m quite good at</p>
         </header>
 
@@ -199,7 +200,7 @@ const projects = latestWork(await getCollection("work"), 4);
     color: var(--gray-300);
   }
 
-  .section-header h3 {
+  .section-header h2 {
     font-size: var(--text-2xl);
   }
 
@@ -219,7 +220,7 @@ const projects = latestWork(await getCollection("work"), 4);
       font-size: var(--text-lg);
     }
 
-    .section-header h3 {
+    .section-header h2 {
       font-size: var(--text-4xl);
     }
 

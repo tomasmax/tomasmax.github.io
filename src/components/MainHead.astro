@@ -14,6 +14,8 @@ const {
 ---
 
 <meta charset="UTF-8" />
+<!-- Starts as "light dark"; the inline script below replaces it with the resolved theme. -->
+<meta name="color-scheme" content="light dark" />
 <meta name="description" property="og:description" content={description} />
 <meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
@@ -34,6 +36,9 @@ const {
   };
   const isDark = getThemePreference() === "dark";
   document.documentElement.classList[isDark ? "add" : "remove"]("theme-dark");
+  document
+    .querySelector('meta[name="color-scheme"]')
+    .setAttribute("content", isDark ? "dark" : "light");
 
   if (typeof localStorage !== "undefined") {
     // Watch the document element and persist user preference when it changes.
