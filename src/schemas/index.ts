@@ -11,7 +11,13 @@ const WorkSchema = ({ image }: SchemaContext) =>
     publishDate: z.coerce.date(),
     tags: z.array(z.string()),
     img: image(),
-    img_alt: z.string().optional()
+    img_alt: z.string().optional(),
+    role: z.string(),
+    company: z.string(),
+    companyUrl: z.url().optional(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
+    location: z.string().optional()
   });
 
 const ResumeItemSchema = z.object({

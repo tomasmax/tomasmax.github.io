@@ -1,95 +1,82 @@
 ---
-import Icon from './Icon.astro';
+import Icon from "./Icon.astro";
 ---
 
 <theme-toggle>
-	<button>
-		<span class="sr-only">Dark theme</span>
-		<span class="icon light"><Icon icon="sun" /></span>
-		<span class="icon dark"><Icon icon="moon-stars" /></span>
-	</button>
+  <button type="button" aria-pressed="false">
+    <span class="sr-only">Dark theme</span>
+    <span class="icon to-dark"><Icon icon="moon-stars" /></span>
+    <span class="icon to-light"><Icon icon="sun" /></span>
+  </button>
 </theme-toggle>
 
 <style>
-	button {
-		display: flex;
-		border: 0;
-		border-radius: 999rem;
-		padding: 0;
-		background-color: var(--gray-999);
-		box-shadow: inset 0 0 0 1px var(--accent-overlay);
-		cursor: pointer;
-	}
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--ink);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
 
-	.icon {
-		z-index: 1;
-		position: relative;
-		display: flex;
-		padding: 0.5rem;
-		width: 2rem;
-		height: 2rem;
-		font-size: 1rem;
-		color: var(--accent-overlay);
-	}
+  button:hover {
+    border-color: var(--atlantic);
+    color: var(--atlantic);
+  }
 
-	.icon.light::before {
-		content: '';
-		z-index: -1;
-		position: absolute;
-		inset: 0;
-		background-color: var(--accent-regular);
-		border-radius: 999rem;
-	}
+  .icon {
+    display: flex;
+  }
 
-	:global(.theme-dark) .icon.light::before {
-		transform: translateX(100%);
-	}
+  /* Show the icon for the theme the button switches to. */
+  .to-light {
+    display: none;
+  }
 
-	:global(.theme-dark) .icon.dark,
-	:global(html:not(.theme-dark)) .icon.light,
-	button[aria-pressed='false'] .icon.light {
-		color: var(--accent-text-over);
-	}
+  :global(.theme-dark) .to-light {
+    display: flex;
+  }
 
-	@media (prefers-reduced-motion: no-preference) {
-		.icon,
-		.icon.light::before {
-			transition:
-				transform var(--theme-transition),
-				color var(--theme-transition);
-		}
-	}
-
-	@media (forced-colors: active) {
-		.icon.light::before {
-			background-color: SelectedItem;
-		}
-	}
+  :global(.theme-dark) .to-dark {
+    display: none;
+  }
 </style>
 
 <script>
-	class ThemeToggle extends HTMLElement {
-		constructor() {
-			super();
+  const CHOICE_KEY = "theme-choice";
 
-			const button = this.querySelector('button')!;
+  class ThemeToggle extends HTMLElement {
+    constructor() {
+      super();
 
-			/** Set the theme to dark/light mode. */
-			const setTheme = (dark: boolean) => {
-				document.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
-				button.setAttribute('aria-pressed', String(dark));
-			};
+      const button = this.querySelector("button")!;
+      const isDark = () => document.documentElement.classList.contains("theme-dark");
 
-			// Toggle the theme when a user clicks the button.
-			button.addEventListener('click', () => setTheme(!this.isDark()));
+      // Only an explicit click is saved; the initial state follows the OS
+      // preference (or the saved choice) set up in MainHead.
+      button.addEventListener("click", () => {
+        const dark = !isDark();
+        document.documentElement.classList.toggle("theme-dark", dark);
+        document
+          .querySelector('meta[name="color-scheme"]')
+          ?.setAttribute("content", dark ? "dark" : "light");
+        try {
+          localStorage.setItem(CHOICE_KEY, dark ? "dark" : "light");
+        } catch {
+          // Storage can be blocked; the choice then lasts for this page only.
+        }
+        button.setAttribute("aria-pressed", String(dark));
+      });
 
-			// Initialize button state to reflect current theme.
-			setTheme(this.isDark());
-		}
-
-		isDark() {
-			return document.documentElement.classList.contains('theme-dark');
-		}
-	}
-	customElements.define('theme-toggle', ThemeToggle);
+      button.setAttribute("aria-pressed", String(isDark()));
+    }
+  }
+  customElements.define("theme-toggle", ThemeToggle);
 </script>
