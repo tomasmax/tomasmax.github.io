@@ -5,9 +5,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 import ContactCTA from "../../components/ContactCTA.astro";
-import Hero from "../../components/Hero.astro";
 import Icon from "../../components/Icon.astro";
 import Pill from "../../components/Pill.astro";
+import Swell from "../../components/Swell.astro";
+import { formatPeriod } from "../../lib/work";
 
 interface Props {
   entry: CollectionEntry<"work">;
@@ -26,144 +27,183 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const period = formatPeriod(entry.data.start, entry.data.end);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
-  <div class="stack gap-20">
-    <div class="stack gap-15">
-      <header>
-        <div class="wrapper stack gap-2">
-          <a class="back-link" href="/work/"><Icon icon="arrow-left" /> Work</a>
-          <Hero title={entry.data.title} align="start">
-            <div class="details">
-              <div class="tags">
-                {entry.data.tags.map((tag) => <Pill>{tag}</Pill>)}
-              </div>
-              <p class="description">{entry.data.description}</p>
-            </div>
-          </Hero>
-        </div>
-      </header>
-      <main class="wrapper">
-        <div class="stack gap-10 content">
+<BaseLayout title={entry.data.title} description={entry.data.description} klein>
+  <section class="band">
+    <Swell pointer={false} />
+    <div class="wrap band-inner">
+      <a class="back-link" href="/work/"><Icon icon="arrow-left" size="1em" /> Work</a>
+      <h1>{entry.data.role}</h1>
+      <ul class="work-meta">
+        <li>
           {
-            entry.data.img && (
-              <Image
-                src={entry.data.img}
-                alt={entry.data.img_alt || ""}
-                widths={[400, 800, 1200]}
-                sizes="min(636px, calc(100vw - 3rem))"
-                loading="eager"
-                fetchpriority="high"
-              />
+            entry.data.companyUrl ? (
+              <a href={entry.data.companyUrl}>{entry.data.company}</a>
+            ) : (
+              entry.data.company
             )
           }
-          <div class="content">
-            <Content />
-          </div>
-        </div>
-      </main>
+        </li>
+        <li>
+          <time datetime={entry.data.start.toISOString().slice(0, 10)}>{period}</time>
+        </li>
+        {entry.data.location && <li>{entry.data.location}</li>}
+      </ul>
+      <p class="description">{entry.data.description.trim()}</p>
+      <ul class="tags">
+        {entry.data.tags.map((tag) => <li><Pill>{tag}</Pill></li>)}
+      </ul>
     </div>
-    <ContactCTA />
+  </section>
+
+  <div class="wrap body">
+    <Image
+      src={entry.data.img}
+      alt={entry.data.img_alt || ""}
+      widths={[400, 800, 1200]}
+      sizes="(min-width: 50em) 720px, calc(100vw - 3rem)"
+      loading="eager"
+      fetchpriority="high"
+      style={`view-transition-name: work-${entry.id}`}
+    />
+    <div class="content">
+      <Content />
+    </div>
   </div>
+
+  <ContactCTA />
 </BaseLayout>
 
 <style>
-  header {
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--gray-800);
+  .band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--klein);
+    color: var(--on-klein);
+  }
+
+  .band-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 3rem 4rem;
+  }
+
+  .band :global(.swell) {
+    opacity: 0.55;
   }
 
   .back-link {
-    display: none;
+    align-self: flex-start;
+    color: var(--on-klein);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
-  .details {
-    display: flex;
-    flex-direction: column;
-    padding: 0.5rem;
-    gap: 1.5rem;
-    justify-content: space-between;
-    align-items: center;
+  h1 {
+    font-family: var(--font-display);
+    font-stretch: 150%;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--on-klein);
+    overflow-wrap: break-word;
   }
 
+  .work-meta,
   .tags {
     display: flex;
-    gap: 0.5rem;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-meta a {
+    color: var(--on-klein);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .work-meta,
+  .description {
+    color: var(--spray);
   }
 
   .description {
+    max-width: var(--measure);
+    margin-top: 0.5rem;
     font-size: var(--text-lg);
-    max-width: 54ch;
+  }
+
+  .tags {
+    margin-top: 0.5rem;
+  }
+
+  .tags li {
+    display: flex;
+  }
+
+  .tags :global(.pill) {
+    color: var(--on-klein);
+  }
+
+  .body {
+    padding-block: 4rem 5rem;
+  }
+
+  .body > :global(img) {
+    width: 100%;
+    max-width: 45rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    margin-bottom: 3rem;
   }
 
   .content {
-    max-width: 65ch;
-    margin-inline: auto;
+    max-width: var(--measure);
   }
 
-  .content > :global(* + *) {
-    margin-top: 1rem;
+  .content :global(* + *) {
+    margin-top: 1.25rem;
   }
 
   .content :global(h1),
   .content :global(h2),
   .content :global(h3),
-  .content :global(h4),
-  .content :global(h5) {
-    margin: 1.5rem 0;
+  .content :global(h4) {
+    margin-top: 2.5rem;
   }
 
-  .content :global(img) {
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-sm);
-    background: var(--gradient-subtle);
-    border: 1px solid var(--gray-800);
+  .content :global(a) {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .content :global(blockquote) {
-    font-size: var(--text-lg);
-    font-family: var(--font-brand);
-    font-weight: 600;
-    line-height: 1.1;
+    margin-inline: 0;
     padding-inline-start: 1.5rem;
-    border-inline-start: 0.25rem solid var(--accent-dark);
-    color: var(--gray-0);
-  }
-
-  .back-link,
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .back-link:hover,
-  .back-link:focus,
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
+    border-inline-start: 0.25rem solid var(--klein);
+    font-size: var(--text-lg);
+    font-style: italic;
   }
 
   @media (min-width: 50em) {
+    .band-inner {
+      padding-block: 5rem 6rem;
+    }
+
     .back-link {
-      display: block;
-      align-self: flex-start;
-    }
-
-    .details {
-      flex-direction: row;
-      gap: 2.5rem;
-    }
-
-    .content :global(blockquote) {
-      font-size: var(--text-2xl);
-    }
-
-    .tags {
-      justify-content: start;
+      margin-bottom: 1rem;
     }
   }
 </style>

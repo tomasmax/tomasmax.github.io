@@ -1,0 +1,164 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { layoutTide, TIDE_HEIGHT, TIDE_WIDTH } from "../lib/tide";
+
+interface Props {
+  work: CollectionEntry<"work">[];
+  now: Date;
+}
+
+const { work, now } = Astro.props;
+
+// Chronological left to right (oldest first). Each bump links to its detail page.
+const tide = layoutTide(
+  work.map((entry) => ({
+    id: entry.id,
+    role: entry.data.role,
+    company: entry.data.company,
+    start: entry.data.start,
+    end: entry.data.end,
+  })),
+  now,
+);
+const bumps = tide.bumps.map((bump) => ({
+  ...bump,
+  href: `/work/${bump.id}/`,
+}));
+---
+
+<figure class="tide">
+  <svg
+    class="plot"
+    viewBox={`0 0 ${TIDE_WIDTH} ${TIDE_HEIGHT}`}
+    preserveAspectRatio="none"
+    role="group"
+    aria-label="Experience timeline"
+  >
+    <line class="baseline" x1="0" x2={TIDE_WIDTH} y1={TIDE_HEIGHT - 0.5} y2={TIDE_HEIGHT - 0.5} />
+    {
+      bumps.map((bump) => (
+        <a class:list={["bump", { current: bump.current }]} href={bump.href} aria-label={bump.label}>
+          <path class="hit" d={bump.area} />
+          <path class="crest" d={bump.crest} />
+        </a>
+      ))
+    }
+  </svg>
+  <div class="years" aria-hidden="true">
+    {
+      tide.years.map((tick, i) => (
+        <span
+          class:list={["year", { major: tick.major, first: i === 0, last: i === tide.years.length - 1 }]}
+          style={`left: ${tick.pct.toFixed(3)}%`}
+        >
+          {tick.year}
+        </span>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .tide {
+    margin: 0;
+  }
+
+  .plot {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    overflow: visible;
+  }
+
+  .baseline {
+    stroke: var(--ink);
+    stroke-opacity: 0.4;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bump {
+    color: var(--link);
+    outline: none;
+  }
+
+  .hit {
+    fill: transparent;
+    pointer-events: all;
+    cursor: pointer;
+  }
+
+  .crest {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bump.current .crest {
+    fill: var(--sun);
+    stroke: var(--ink);
+    stroke-width: 1px;
+  }
+
+  .bump:hover .crest {
+    stroke-width: 3px;
+  }
+
+  .bump.current:hover .crest {
+    stroke-width: 2px;
+  }
+
+  .bump:focus-visible .crest {
+    stroke: var(--sun);
+    stroke-width: 4px;
+  }
+
+  .bump:focus-visible {
+    outline: none;
+  }
+
+  .years {
+    position: relative;
+    height: 1.75rem;
+    margin-top: 0.5rem;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+
+  .year {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    display: none;
+  }
+
+  /* Narrow screens: only the five-year ticks, so labels never collide. */
+  .year.major {
+    display: block;
+  }
+
+  @media (min-width: 50em) {
+    .plot {
+      height: 18rem;
+    }
+
+    .year {
+      display: block;
+    }
+
+    .year:not(.major) {
+      opacity: 0.6;
+    }
+
+    .year.first {
+      transform: none;
+    }
+
+    .year.last {
+      transform: translateX(-100%);
+    }
+  }
+</style>

@@ -9,13 +9,12 @@ tags:
   - Full stack
   - React
   - Node.js
+role: Full Stack Software Engineer
+company: Freelance
+start: 2015-07-01
+end: 2018-01-01
+location: Bilbao - Remote
 ---
-
-## Full Stack Software Engineer
-
-#### Jul. 2015 - Jan. 2018
-
-##### Bilbao - Remote
 
 - ­Front End (React) and Back End (Node.js) development for different clients. ­
 
