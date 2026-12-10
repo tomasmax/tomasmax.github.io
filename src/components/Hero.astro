@@ -1,54 +1,33 @@
 ---
+/** Page heading for inner pages: display title with an optional serif tagline. */
 interface Props {
 	title: string;
 	tagline?: string;
-	align?: 'start' | 'center';
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { tagline, title } = Astro.props;
 ---
 
-<div class:list={['hero stack gap-4', align]}>
-	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
-		{tagline && <p class="tagline">{tagline}</p>}
-	</div>
+<header class="hero stack">
+	<h1 class="title">{title}</h1>
+	{tagline && <p class="tagline">{tagline}</p>}
 	<slot />
-</div>
+</header>
 
 <style>
 	.hero {
-		font-size: var(--text-lg);
-		text-align: center;
-	}
-
-	.title,
-	.tagline {
-		max-width: 37ch;
-		margin-inline: auto;
+		gap: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
 	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
+		font-size: clamp(4.5rem, 15vw, 13rem);
+		margin-left: -0.04em;
 	}
 
-	@media (min-width: 50em) {
-		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
-		}
+	.tagline {
+		max-width: 32ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.75rem, 3vw, 2.75rem);
+		line-height: 1.15;
 	}
 </style>

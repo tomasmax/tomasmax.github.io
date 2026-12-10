@@ -1,57 +1,49 @@
 ---
 interface Props {
   href: string;
+  /** "block": solid mass button with paper text. "text": corten underlined link. */
+  variant?: "block" | "text";
 }
 
-const { href } = Astro.props;
+const { href, variant = "block" } = Astro.props;
 ---
 
-<a href={href}><slot /></a>
+<a href={href} class:list={["cta", variant]}><slot /></a>
 
 <style>
-  a {
-    position: relative;
-    display: flex;
-    place-content: center;
-    text-align: center;
-    padding: 0.56em 2em;
-    gap: 0.8em;
-    color: var(--accent-text-over);
-    text-decoration: none;
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
     line-height: 1.1;
-    border-radius: 999rem;
-    overflow: hidden;
-    background: var(--gradient-accent-orange);
-    box-shadow: var(--shadow-md);
     white-space: nowrap;
-    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
   }
 
-  @media (min-width: 20em) {
-    a {
-      font-size: var(--text-lg);
-    }
+  .cta.block {
+    padding: 1.05rem 1.75rem;
+    color: var(--paper);
+    background-color: var(--mass);
+    border-radius: 0;
   }
 
-  /* Overlay for hover effects. */
-  a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: background-color var(--theme-transition);
-    mix-blend-mode: overlay;
+  .cta.block:hover,
+  .cta.block:focus-visible {
+    background-color: var(--corten);
+    color: var(--paper);
   }
 
-  a:focus::after,
-  a:hover::after {
-    background-color: hsla(var(--gray-999-basis), 0.3);
+  .cta.text {
+    color: var(--corten);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
-  @media (min-width: 50em) {
-    a {
-      padding: 1.125rem 2.5rem;
-      font-size: var(--text-xl);
-    }
+  .cta.text:hover {
+    text-decoration-thickness: 3px;
   }
 </style>
