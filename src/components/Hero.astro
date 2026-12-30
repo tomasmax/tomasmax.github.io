@@ -1,54 +1,41 @@
 ---
+// Page header on the paper background (About, Work list).
 interface Props {
-	title: string;
-	tagline?: string;
-	align?: 'start' | 'center';
+  title: string;
+  tagline?: string;
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { title, tagline } = Astro.props;
 ---
 
-<div class:list={['hero stack gap-4', align]}>
-	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
-		{tagline && <p class="tagline">{tagline}</p>}
-	</div>
-	<slot />
-</div>
+<header class="page-header">
+  <h1>{title}</h1>
+  {tagline && <p class="tagline">{tagline}</p>}
+  <slot />
+</header>
 
 <style>
-	.hero {
-		font-size: var(--text-lg);
-		text-align: center;
-	}
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 4rem 2rem;
+  }
 
-	.title,
-	.tagline {
-		max-width: 37ch;
-		margin-inline: auto;
-	}
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+  }
 
-	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
-	}
+  .tagline {
+    font-size: var(--text-lg);
+    font-style: italic;
+  }
 
-	@media (min-width: 50em) {
-		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
-		}
-	}
+  @media (min-width: 50em) {
+    .page-header {
+      padding-block: 7rem 3rem;
+    }
+  }
 </style>

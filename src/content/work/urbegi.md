@@ -9,15 +9,13 @@ tags:
   - Full stack
   - Ruby on Rails
   - Node.js
+role: Software Engineer
+company: Urbegi
+companyUrl: https://www.urbegi.com
+start: 2013-02-01
+end: 2014-12-01
+location: Bilbao
 ---
-
-## Software Engineer
-
-### <a href="https://www.urbegi.com">Urbegi</a>
-
-#### Feb. 2013 - Dec. 2014
-
-##### Bilbao
 
 Designed and implemented multiple web/mobile projects for different customers. Ruby on Rails, Django, HTML5, JS, AngularJS and Heroku & AWS RESTful APIs.
 

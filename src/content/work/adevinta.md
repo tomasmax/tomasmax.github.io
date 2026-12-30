@@ -11,15 +11,12 @@ tags:
   - Testing
   - Mentoring
   - Back end
+role: Senior Software Engineer
+company: Adevinta
+companyUrl: https://www.adevinta.com/
+start: 2018-12-01
+location: Remote - Barcelona, Spain
 ---
-
-## Senior Software Engineer
-
-### <a href="https://www.adevinta.com/">Adevinta</a>
-
-#### Dec. 2018 - Present
-
-##### Remote - Barcelona, Spain
 
 - Web engineering team member, creating Adevinta’s main multi-brand international marketplace using Next.js, React, Typescript, Node.js, Jest & Cypress.
 

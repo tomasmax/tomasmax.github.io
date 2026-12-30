@@ -1,0 +1,128 @@
+---
+import { makeRidges, ridgePath, SWELL_HEIGHT, SWELL_WIDTH } from "../lib/waves";
+
+interface Props {
+  /** Pointer bulge and drift. Static (drift only, no pointer) when false. */
+  pointer?: boolean;
+  class?: string;
+}
+
+const { pointer = true, class: className } = Astro.props;
+
+// The first frame is rendered here (phase 0) so the hero is never blank and
+// nothing shifts when the script starts.
+const ridges = makeRidges();
+const frame = ridges.map((ridge) => ({ d: ridgePath(ridge, 0), opacity: ridge.opacity }));
+---
+
+<div
+  class:list={["swell", className]}
+  data-swell={pointer ? "pointer" : "drift"}
+  aria-hidden="true"
+>
+  <svg
+    viewBox={`0 0 ${SWELL_WIDTH} ${SWELL_HEIGHT}`}
+    preserveAspectRatio="none"
+    focusable="false"
+  >
+    {frame.map(({ d, opacity }) => <path d={d} stroke-opacity={opacity.toFixed(2)} />)}
+  </svg>
+</div>
+
+<style>
+  .swell {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .swell svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .swell path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.25px;
+    vector-effect: non-scaling-stroke;
+  }
+</style>
+
+<script>
+  import {
+    CYCLE_MS,
+    makeRidges,
+    ridgePath,
+    SWELL_HEIGHT,
+    SWELL_WIDTH,
+  } from "../lib/waves";
+
+  const LERP = 0.08;
+
+  const setup = (root: HTMLElement) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const paths = [...root.querySelectorAll("path")];
+    const ridges = makeRidges();
+    const withPointer = root.dataset.swell === "pointer";
+    const start = performance.now();
+
+    // Pointer position in viewBox units. `target` is where the pointer is,
+    // `current` eases toward it so the bulge follows smoothly.
+    const target = { x: SWELL_WIDTH / 2, y: SWELL_HEIGHT / 2, strength: 0 };
+    const current = { ...target };
+
+    let visible = false;
+    let raf = 0;
+
+    const frame = (now: number) => {
+      raf = 0;
+      current.x += (target.x - current.x) * LERP;
+      current.y += (target.y - current.y) * LERP;
+      current.strength += (target.strength - current.strength) * LERP;
+
+      const theta = (2 * Math.PI * ((now - start) % CYCLE_MS)) / CYCLE_MS;
+      const pointer = current.strength > 0.002 ? { ...current } : undefined;
+      paths.forEach((path, i) => {
+        path.setAttribute("d", ridgePath(ridges[i]!, theta, pointer));
+      });
+
+      const settled = Math.abs(target.strength - current.strength) < 0.002;
+      if (visible || !settled) raf = requestAnimationFrame(frame);
+    };
+
+    const run = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    // Animate only while the hero is on screen.
+    new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      if (visible) run();
+    }).observe(root);
+
+    if (withPointer) {
+      // Listen on the section that holds the text: the waves sit behind it
+      // (z-index -1), so they never receive pointer events themselves.
+      const area = root.parentElement ?? root;
+      const toViewBox = (e: PointerEvent) => {
+        const rect = area.getBoundingClientRect();
+        target.x = ((e.clientX - rect.left) / rect.width) * SWELL_WIDTH;
+        target.y = ((e.clientY - rect.top) / rect.height) * SWELL_HEIGHT;
+        target.strength = 1;
+        run();
+      };
+      area.addEventListener("pointermove", toViewBox);
+      area.addEventListener("pointerdown", toViewBox);
+      area.addEventListener("pointerleave", () => {
+        target.strength = 0;
+        run();
+      });
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-swell]").forEach(setup);
+</script>
