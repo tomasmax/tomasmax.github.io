@@ -3,12 +3,10 @@ import { getCollection } from "astro:content";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ContactCTA from "../components/ContactCTA.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
-import Hero from "../components/Hero.astro";
-import Grid from "../components/Grid.astro";
 import CallToAction from "../components/CallToAction.astro";
-import Icon from "../components/Icon.astro";
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import Timeline from "../components/Timeline.astro";
 import { sortByNewest } from "../lib/work";
 
 const projects = sortByNewest(await getCollection("work"));
@@ -18,40 +16,29 @@ const projects = sortByNewest(await getCollection("work"));
   title="My Work | Tomas Madariaga"
   description="Learn about Tomas Madariaga's professional experience"
 >
-  <div class="stack gap-20">
-    <main class="wrapper stack gap-8">
-      <div class="stack-row">
-        <Hero
-          title="My Work"
-          tagline="See my professional experience"
-          align="start"
-        />
-        <div class="cta">
-          <CallToAction
-            href="https://drive.google.com/file/d/1goMRl5Tg_iaXbeuJKbjmVRnPtfA1wJfV/view?usp=sharing"
-          >
-            Get my CV document
-            <Icon icon="read-cv-logo" size="1.2em" />
-          </CallToAction>
-        </div>
+  <main class="wrapper work">
+    <Hero title="My Work" tagline="See my professional experience">
+      <div class="cta">
+        <CallToAction href="https://drive.google.com/file/d/1goMRl5Tg_iaXbeuJKbjmVRnPtfA1wJfV/view?usp=sharing">
+          Get my CV document
+        </CallToAction>
       </div>
-      <Grid variant="offset">
-        {
-          projects.map((project) => (
-            <li>
-              <PortfolioPreview project={project} />
-            </li>
-          ))
-        }
-      </Grid>
-    </main>
-    <ContactCTA />
-  </div>
+    </Hero>
+
+    <Timeline entries={projects} thumbnails headingTag="h2" />
+
+    <Contact />
+  </main>
 </BaseLayout>
 
 <style>
+  .work {
+    display: grid;
+    gap: 5rem;
+    padding-top: 1rem;
+  }
+
   .cta {
-    margin: auto;
-    flex-grow: 0.6;
+    margin-top: 0.5rem;
   }
 </style>

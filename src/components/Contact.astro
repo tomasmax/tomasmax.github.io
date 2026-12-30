@@ -1,0 +1,41 @@
+---
+const email = "madariaga.tomas@gmail.com";
+
+const profiles: { label: string; href: string }[] = [
+  { label: "Linkedin", href: "https://www.linkedin.com/in/tomasmadariaga/en" },
+  { label: "GitHub", href: "https://github.com/tomasmax" },
+];
+---
+
+<section class="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Let's explore opportunities together!</h2>
+  <ul>
+    <li><a href={`mailto:${email}`}>{email}</a></li>
+    {profiles.map(({ label, href }) => (
+      <li><a href={href}>{label}</a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-md);
+    list-style: none;
+  }
+
+  a {
+    font-weight: 600;
+  }
+</style>

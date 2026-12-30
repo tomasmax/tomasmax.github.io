@@ -3,9 +3,10 @@ import mdx from "@astrojs/mdx";
 
 import sitemap from "@astrojs/sitemap";
 
-// Same families, weights and styles the site used to load from Google Fonts
-// (Public Sans 400/700/400i, Rubik 500/600). Font files are downloaded at build
-// time and served from /_astro/. Astro merges the two Public Sans entries.
+// Display: Bricolage Grotesque (variable). Requested with the wdth and opsz
+// axes so the hero can use the widest width; weight 400-700.
+// Body/UI: Atkinson Hyperlegible Next, 400/700 and 400 italic.
+// Font files are downloaded at build time and served from /_astro/.
 const fontDefaults = {
   provider: fontProviders.google(),
   subsets: ["latin"],
@@ -22,24 +23,32 @@ export default defineConfig({
   fonts: [
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-display-face",
+      weights: ["400 700"],
+      styles: ["normal"],
+      options: {
+        experimental: {
+          variableAxis: {
+            wdth: [[75, 100]],
+            opsz: [[12, 96]],
+          },
+        },
+      },
+    },
+    {
+      ...fontDefaults,
+      name: "Atkinson Hyperlegible Next",
+      cssVariable: "--font-body-face",
       weights: [400, 700],
       styles: ["normal"],
     },
     {
       ...fontDefaults,
-      name: "Public Sans",
-      cssVariable: "--font-public-sans",
+      name: "Atkinson Hyperlegible Next",
+      cssVariable: "--font-body-face",
       weights: [400],
       styles: ["italic"],
-    },
-    {
-      ...fontDefaults,
-      name: "Rubik",
-      cssVariable: "--font-rubik",
-      weights: [500, 600],
-      styles: ["normal"],
     },
   ],
   integrations: [mdx(), sitemap()],

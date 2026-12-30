@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { latestWork, sortByNewest } from "./work";
+import { formatPeriod, latestWork, sortByNewest } from "./work";
 
 const entry = (id: string, publishDate: string) => ({
   id,
@@ -43,5 +43,17 @@ describe("latestWork", () => {
 
   it("returns every entry when there are fewer than n", () => {
     expect(ids(latestWork(entries, 10))).toEqual(["a", "b", "c", "d"]);
+  });
+});
+
+describe("formatPeriod", () => {
+  it("formats a closed range as 'start – end'", () => {
+    expect(formatPeriod(new Date("2015-07-01"), new Date("2018-01-01"))).toBe(
+      "Jul 2015 – Jan 2018",
+    );
+  });
+
+  it("shows 'Present' when there is no end date", () => {
+    expect(formatPeriod(new Date("2018-12-01"))).toBe("Dec 2018 – Present");
   });
 });

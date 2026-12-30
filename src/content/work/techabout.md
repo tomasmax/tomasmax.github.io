@@ -9,15 +9,13 @@ tags:
   - Full stack
   - Ruby on Rails
   - Java
+role: Software Engineer
+company: Techabout
+companyUrl: https://www.linkedin.com/company/techabout-s-l-l-/
+start: 2013-02-01
+end: 2014-12-01
+location: Bilbao
 ---
-
-## Software Engineer
-
-### <a href="https://www.linkedin.com/company/techabout-s-l-l-/">Techabout</a>
-
-#### Feb. 2013 - Dec. 2014
-
-##### Bilbao
 
 MeetAbout entrepreneurial project collaborator, web development in Ruby on Rails and matching algorithm server side development in Java OSGi.
 
